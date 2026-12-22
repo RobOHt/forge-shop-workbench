@@ -255,6 +255,9 @@ export function CadViewport(props: CadViewportProps) {
         transparent: isOuterBody,
         opacity: isOuterBody ? 0.74 : 0.96,
         depthWrite: !isOuterBody,
+        polygonOffset: true,
+        polygonOffsetFactor: isOuterBody ? 2 : -1,
+        polygonOffsetUnits: isOuterBody ? 2 : -1,
       });
 
       let geometry: THREE.BufferGeometry;
